@@ -47,11 +47,14 @@ def db_store(access_token: str = "") -> SupabaseStore:
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Warm up ML models and FAISS/embedding retriever once at startup
+    logger.info("Starting retriever/model warmup...")
     try:
         tb = toolbox()
         _ = tb.retriever
     except Exception:
-        pass
+        logger.exception("Retriever/model warmup failed; run scripts/fetch_artifacts.py to fetch missing artifacts.")
+    else:
+        logger.info("Retriever/model warmup complete.")
     yield
 
 
