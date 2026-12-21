@@ -1,0 +1,30 @@
+.neu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.65rem 1.15rem;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.neu-btn-accent {
+  background: var(--accent-gradient);
+  color: #06101c;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.24);
+}
+
+.neu-btn-icon {
+  padding: 0.55rem;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.neu-btn-full {
+  width: 100%;
+}

@@ -1,0 +1,71 @@
+.neu-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.neu-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.neu-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.neu-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--neu-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-neu-inset);
+}
+
+.neu-input.has-toggle {
+  padding-right: 3rem;
+}
+
+.neu-input::placeholder {
+  color: var(--text-muted);
+}
+
+.neu-input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.neu-eye-btn {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.neu-eye-btn:hover {
+  color: var(--text-primary);
+}
+
+.neu-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.neu-error {
+  font-size: 0.82rem;
+  color: var(--error);
+}
