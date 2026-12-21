@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import AnimatedBackground from './components/AnimatedBackground'
+import BackendBanner from './components/BackendBanner'
 import ErrorBoundary from './components/ErrorBoundary'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
@@ -42,6 +43,7 @@ function AppLayout() {
         </a>
         <Navbar />
         <OfflineBanner />
+        <BackendBanner />
         <main id="main-content" ref={mainRef} tabIndex={-1} className="page-main">
           <Routes>
             <Route path="/" element={<LandingPage />} />
