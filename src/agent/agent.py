@@ -47,7 +47,7 @@ class MovieAgent:
     def __init__(self, toolbox: ToolBox, user_id: int):
         self.toolbox = toolbox
         self.user_id = user_id
-        self.client = OpenAI(api_key=config.LLM_API_KEY, base_url=config.LLM_BASE_URL)
+        self.client = OpenAI(api_key=config.LLM_API_KEY or "missing-api-key", base_url=config.LLM_BASE_URL)
         self.messages = [{"role": "system", "content": SYSTEM_PROMPT}]  # session memory
 
     def _create_completion(self, retries: int = 4):
