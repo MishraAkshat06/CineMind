@@ -1,0 +1,60 @@
+.profile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.profile-card {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.profile-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.profile-genre-chip {
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: 0.85rem;
+}
+
+.profile-genre-chip.selected {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.profile-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.profile-item {
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.danger-zone {
+  padding: var(--space-6);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.danger-zone h2 {
+  color: var(--error);
+}
+
+.danger-btn {
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #fecaca;
+}
