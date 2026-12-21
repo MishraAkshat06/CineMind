@@ -1,0 +1,47 @@
+[
+  {"query": "space movie with an emotional story", "expected_tool": "search_movies"},
+  {"query": "something like Inception with dream heists", "expected_tool": "search_movies"},
+  {"query": "mind-bending time travel thriller", "expected_tool": "search_movies"},
+  {"query": "lighthearted family animation for kids", "expected_tool": "search_movies"},
+  {"query": "underdog sports team inspiring story", "expected_tool": "search_movies"},
+  {"query": "dark detective murder mystery", "expected_tool": "search_movies"},
+  {"query": "artificial intelligence and robots", "expected_tool": "search_movies"},
+  {"query": "world war survival drama", "expected_tool": "search_movies"},
+  {"query": "romantic comedy set in a big city", "expected_tool": "search_movies"},
+  {"query": "psychological thriller with a twist ending", "expected_tool": "search_movies"},
+  {"query": "movies about musicians or bands", "expected_tool": "search_movies"},
+  {"query": "survival adventure in the wilderness", "expected_tool": "search_movies"},
+
+  {"query": "a thriller under 2 hours", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 120, "genre": "Thriller"}, "must_satisfy": {"max_runtime": 120, "genre": "Thriller"}},
+  {"query": "sci-fi movies released after 2014", "expected_tool": "search_movies", "expected_filters": {"year_min": 2014, "genre": "Sci-Fi"}, "must_satisfy": {"year_min": 2014, "genre": "Sci-Fi"}},
+  {"query": "comedy movie under 100 minutes", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 100, "genre": "Comedy"}, "must_satisfy": {"max_runtime": 100, "genre": "Comedy"}},
+  {"query": "French romantic drama", "expected_tool": "search_movies", "expected_filters": {"language": "fr", "genre": "Romance"}, "must_satisfy": {"language": "fr", "genre": "Romance"}},
+  {"query": "Hindi comedy movie", "expected_tool": "search_movies", "expected_filters": {"language": "hi", "genre": "Comedy"}, "must_satisfy": {"language": "hi", "genre": "Comedy"}},
+  {"query": "action movie before 2000", "expected_tool": "search_movies", "expected_filters": {"year_max": 2000, "genre": "Action"}, "must_satisfy": {"year_max": 2000, "genre": "Action"}},
+  {"query": "short horror movie under 95 minutes", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 95, "genre": "Horror"}, "must_satisfy": {"max_runtime": 95, "genre": "Horror"}},
+  {"query": "drama between 2010 and 2018", "expected_tool": "search_movies", "expected_filters": {"year_min": 2010, "year_max": 2018, "genre": "Drama"}, "must_satisfy": {"year_min": 2010, "year_max": 2018, "genre": "Drama"}},
+  {"query": "Spanish thriller movie", "expected_tool": "search_movies", "expected_filters": {"language": "es", "genre": "Thriller"}, "must_satisfy": {"language": "es", "genre": "Thriller"}},
+  {"query": "animated movie under 100 minutes", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 100, "genre": "Animation"}, "must_satisfy": {"max_runtime": 100, "genre": "Animation"}},
+  {"query": "crime mystery after 2005", "expected_tool": "search_movies", "expected_filters": {"year_min": 2005, "genre": "Crime"}, "must_satisfy": {"year_min": 2005, "genre": "Crime"}},
+  {"query": "documentary under 90 minutes", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 90, "genre": "Documentary"}, "must_satisfy": {"max_runtime": 90, "genre": "Documentary"}},
+
+  {"query": "recommend me something to watch", "expected_tool": "get_recommendations"},
+  {"query": "what should I watch tonight?", "expected_tool": "get_recommendations"},
+  {"query": "give me personalised movie suggestions", "expected_tool": "get_recommendations"},
+  {"query": "surprise me with good movies based on my taste", "expected_tool": "get_recommendations"},
+  {"query": "suggest top 5 movies for me", "expected_tool": "get_recommendations"},
+  {"query": "any recommendations for me?", "expected_tool": "get_recommendations"},
+
+  {"query": "I really liked movie_id 1, please save that feedback", "expected_tool": "save_feedback"},
+  {"query": "I disliked movie_id 356, don't show it again", "expected_tool": "save_feedback"},
+  {"query": "Save that I liked movie 260", "expected_tool": "save_feedback"},
+  {"query": "Mark movie 318 as disliked", "expected_tool": "save_feedback"},
+
+  {"query": "show me full details, cast and plot for movie_id 1", "expected_tool": "get_movie_details"},
+  {"query": "what movies have I rated highest in the past?", "expected_tool": "get_user_history"},
+
+  {"query": "koi acchi si comedy movie dikhao 2 ghante se kam", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 120, "genre": "Comedy"}, "must_satisfy": {"max_runtime": 120, "genre": "Comedy"}},
+  {"query": "2015 ke baad ki koi sci-fi movie batao", "expected_tool": "search_movies", "expected_filters": {"year_min": 2015, "genre": "Sci-Fi"}, "must_satisfy": {"year_min": 2015, "genre": "Sci-Fi"}},
+  {"query": "mujhe Inception jaisi mind-bending movie chahiye", "expected_tool": "search_movies"},
+  {"query": "kuch bhi accha suggest karo aaj dekhne ke liye", "expected_tool": "get_recommendations"}
+]

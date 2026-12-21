@@ -1,0 +1,12 @@
+[
+  {"query": "heartwarming movie about an unlikely friendship", "expected_tool": "search_movies"},
+  {"query": "intense courtroom legal drama", "expected_tool": "search_movies"},
+  {"query": "post-apocalyptic survival film like Mad Max", "expected_tool": "search_movies"},
+  {"query": "mystery movie released after 2012", "expected_tool": "search_movies", "expected_filters": {"year_min": 2012, "genre": "Mystery"}, "must_satisfy": {"year_min": 2012, "genre": "Mystery"}},
+  {"query": "family adventure under 95 minutes", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 95, "genre": "Adventure"}, "must_satisfy": {"max_runtime": 95, "genre": "Adventure"}},
+  {"query": "Japanese animation movie", "expected_tool": "search_movies", "expected_filters": {"language": "ja", "genre": "Animation"}, "must_satisfy": {"language": "ja", "genre": "Animation"}},
+  {"query": "pick something for me to watch", "expected_tool": "get_recommendations"},
+  {"query": "I have no specific mood, just recommend good movies", "expected_tool": "get_recommendations"},
+  {"query": "Save that I liked movie_id 50", "expected_tool": "save_feedback"},
+  {"query": "koi horror movie dikhao 100 minute se kam ki", "expected_tool": "search_movies", "expected_filters": {"max_runtime": 100, "genre": "Horror"}, "must_satisfy": {"max_runtime": 100, "genre": "Horror"}}
+]
