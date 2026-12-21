@@ -1,0 +1,21 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+python-dotenv>=1.0
+requests>=2.31
+
+# RAG
+faiss-cpu>=1.8
+sentence-transformers>=2.7
+
+# LLM / agent
+openai>=1.30
+
+# API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+PyJWT>=2.8
+cryptography>=42.0

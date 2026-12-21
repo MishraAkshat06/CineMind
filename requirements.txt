@@ -1,0 +1,29 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+python-dotenv>=1.0
+requests>=2.31
+tqdm>=4.66
+
+# RAG
+sentence-transformers>=2.7
+faiss-cpu>=1.8
+
+# LLM / agent (OpenAI-compatible client works with Groq, Gemini, Ollama, OpenAI)
+openai>=1.30
+
+# API + frontend
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+PyJWT>=2.8
+cryptography>=42.0
+streamlit>=1.33
+
+# Optional: neural CF
+# torch>=2.2
+
+# Testing
+pytest>=8.0
