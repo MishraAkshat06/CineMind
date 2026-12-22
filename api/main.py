@@ -174,10 +174,19 @@ def _run_chat(
     try:
         res = agent.chat(message)
         res.setdefault("fallback", False)
+        if not res.get("movies"):
+            try:
+                found = toolbox().search_movies(agent_user, message, None, 8)
+                res["movies"] = found.get("movies", [])
+            except Exception:
+                pass
+        if not str(res.get("reply") or "").strip() or "couldn't finish" in str(res.get("reply")):
+            titles = [m.get("title","") for m in res.get("movies", [])[:5]]
+            res["reply"] = ("Here are movies matching your request: " + ", ".join(titles) + ".") if titles else "Try asking with a genre or mood, like sci-fi, comedy, or thriller."
         return res
     except (AuthenticationError, RateLimitError, APIConnectionError, APITimeoutError, APIStatusError) as e:
         logger.warning("Chat LLM error (%s); falling back to ML recommendations.", type(e).__name__)
-        rec = toolbox().get_recommendations(agent_user, k=8)
+        rec = toolbox().search_movies(agent_user, message, None, 8)
         return {
             "reply": (
                 "LLM assistant is currently unavailable (check API key, model, or rate limit). "
@@ -189,7 +198,7 @@ def _run_chat(
         }
     except Exception as e:
         logger.warning("Chat unexpected error (%s); falling back to ML recommendations.", type(e).__name__)
-        rec = toolbox().get_recommendations(agent_user, k=8)
+        rec = toolbox().search_movies(agent_user, message, None, 8)
         return {
             "reply": "Something went wrong with the assistant. Showing personalised ML recommendations instead.",
             "movies": rec.get("movies", []),
