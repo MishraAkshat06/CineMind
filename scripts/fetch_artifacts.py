@@ -35,7 +35,9 @@ def ensure_artifacts(
         print(f"Skipping artifact download ({len(missing)} missing); Supabase storage env not set.")
         return
 
-    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    headers = {"apikey": key}
+    if key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {key}"
     for name in missing:
         endpoint = f"{url}/storage/v1/object/{bucket_name}/{name}"
         resp = requests.get(endpoint, headers=headers, timeout=timeout)
