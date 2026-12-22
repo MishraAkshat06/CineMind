@@ -108,10 +108,40 @@ class ToolBox:
         return cleaned or None
 
     # ---------- tools ----------
+    def _keyword_search(self, query: str, filters: dict | None, exclude: set, k: int = 40) -> dict:
+        import re
+        stop = {"movie","movies","film","films","suggest","recommend","like","watch","next","loved","love","want","some","good","best","the","a","an","i","me","to","of","for","in","on","and","or","with","what","should"}
+        terms = [t for t in re.findall(r"[a-z0-9-]+", query.lower()) if t not in stop and len(t) > 2]
+        genre_map = {"sci-fi":"sci-fi","scifi":"sci-fi","science":"sci-fi","space":"sci-fi","action":"action","comedy":"comedy","funny":"comedy","horror":"horror","scary":"horror","romance":"romance","romantic":"romance","thriller":"thriller","crime":"crime","drama":"drama","animation":"animation","animated":"animation","adventure":"adventure","fantasy":"fantasy","mystery":"mystery","war":"war","western":"western","documentary":"documentary","children":"children","kids":"children","musical":"musical"}
+        wanted = {genre_map[t] for t in terms if t in genre_map}
+        if filters and filters.get("genre"):
+            wanted.add(str(filters["genre"]).lower())
+        scores = {}
+        for mid, row in self.meta.iterrows():
+            if mid in exclude:
+                continue
+            genres = str(row.get("genres","")).lower()
+            if wanted and not any(g in genres for g in wanted):
+                continue
+            text = f"{row.get('title','')} {genres} {row.get('overview','')} {row.get('keywords','')}".lower()
+            hits = sum(2.0 if t in str(row.get('title','')).lower() else 1.0 for t in terms if t in text)
+            genre_bonus = 3.0 * sum(1 for g in wanted if g in genres)
+            rating = float(row.get("avg_rating") or 0)
+            n = float(row.get("n_ratings") or 0) if "n_ratings" in row else 0
+            score = hits + genre_bonus + rating + min(n,300)/300
+            if score > rating:
+                scores[int(mid)] = score
+        return dict(sorted(scores.items(), key=lambda x: -x[1])[:k])
+
     def search_movies(self, user_id: int | UserContext, query: str, filters: dict | None = None, k: int = 8) -> dict:
         exclude = self._seen(user_id)
         clean_f = self._clean_filters(filters)
-        sem = dict(self.retriever.search(query, k=40, filters=clean_f, exclude=exclude))
+        try:
+            sem = dict(self.retriever.search(query, k=40, filters=clean_f, exclude=exclude))
+            if not sem:
+                raise ValueError("empty semantic results")
+        except Exception:
+            sem = self._keyword_search(query, clean_f, exclude, k=40)
         cf = {m: s for m, s in self._cf_scores(user_id).items() if m in sem}
         pop = {m: self.pop.scores.get(m, 0.0) for m in sem}
         ranked = hybrid_rank(cf=cf, semantic=sem, popularity=pop, exclude=exclude, k=k)
