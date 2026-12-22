@@ -486,10 +486,10 @@ select:focus {
 /* === Moctale-inspired style: pure black, electric purple, poster grids === */
 html,
 body {
-  background-color: #050505;
+  background-color: #141414;
   background-image:
-    radial-gradient(600px 400px at 15% 0%, rgba(109, 0, 255, 0.32), transparent 70%),
-    radial-gradient(600px 400px at 85% 0%, rgba(0, 170, 150, 0.16), transparent 70%);
+    radial-gradient(600px 400px at 15% 0%, rgba(229, 9, 20, 0.32), transparent 70%),
+    radial-gradient(600px 400px at 85% 0%, rgba(229, 9, 20, 0.08), transparent 70%);
   background-repeat: no-repeat;
   color: #f5f5f7;
 }
@@ -522,14 +522,14 @@ body {
 }
 
 .nav-brand-icon {
-  background: #6d00ff;
+  background: #e50914;
   color: #ffffff;
   border-radius: 8px;
 }
 
 .hero-card {
   background:
-    radial-gradient(ellipse 70% 90% at 85% 30%, rgba(109, 0, 255, 0.28), rgba(109, 0, 255, 0.06) 55%, transparent 75%),
+    radial-gradient(ellipse 70% 90% at 85% 30%, rgba(229, 9, 20, 0.28), rgba(229, 9, 20, 0.06) 55%, transparent 75%),
     linear-gradient(180deg, rgba(17, 17, 19, 0.92), rgba(5, 5, 5, 0.96));
   border: 1px solid #26262b;
   border-radius: 16px;
@@ -544,16 +544,16 @@ body {
 }
 
 .hero-eyebrow {
-  background: rgba(109, 0, 255, 0.14);
-  border: 1px solid rgba(109, 0, 255, 0.4);
-  color: #c9b8e8;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.4);
+  color: #f5c6c8;
 }
 
 :is(button, a).neu-btn-accent,
 button[type='submit'] {
-  background: #6d00ff;
+  background: #e50914;
   color: #ffffff;
-  border: 1px solid #6d00ff;
+  border: 1px solid #e50914;
   border-radius: 10px;
   min-height: 48px;
   box-shadow: none;
@@ -561,12 +561,12 @@ button[type='submit'] {
 
 :is(button, a).neu-btn-accent:hover,
 button[type='submit']:hover:not(:disabled) {
-  background: #7c1aff;
+  background: #f6121d;
   box-shadow: none;
 }
 
 :is(button, a).neu-btn-accent:active {
-  background: #5a00d6;
+  background: #b20710;
   box-shadow: none;
 }
 
@@ -602,14 +602,14 @@ button[type='submit']:hover:not(:disabled) {
 }
 
 .feature-card:hover {
-  border-color: rgba(109, 0, 255, 0.55);
+  border-color: rgba(229, 9, 20, 0.55);
   transform: translateY(-2px);
 }
 
 .feature-icon {
-  background: rgba(109, 0, 255, 0.14);
-  border: 1px solid rgba(109, 0, 255, 0.38);
-  color: #b78bff;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.38);
+  color: #ff6b72;
 }
 
 /* Poster grids like Moctale (wrapping, not scrollers) */
@@ -667,7 +667,7 @@ button[type='submit']:hover:not(:disabled) {
 }
 
 .hero-stack-thumb {
-  background: linear-gradient(145deg, #2a005e 0%, #141416 60%, #050505 100%);
+  background: linear-gradient(145deg, #3b0d11 0%, #141416 60%, #141414 100%);
   border-radius: 8px;
 }
 
@@ -683,12 +683,12 @@ button[type='submit']:hover:not(:disabled) {
 }
 
 .session-item.active {
-  background: rgba(109, 0, 255, 0.14);
-  border-left: 3px solid #6d00ff;
+  background: rgba(229, 9, 20, 0.14);
+  border-left: 3px solid #e50914;
 }
 
 .chat-bubble.user {
-  background: #6d00ff;
+  background: #e50914;
 }
 
 .chat-bubble.assistant {
@@ -709,8 +709,8 @@ select,
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: #6d00ff;
-  box-shadow: 0 0 0 2px rgba(109, 0, 255, 0.25);
+  border-color: #e50914;
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.25);
 }
 
 footer {
@@ -731,5 +731,175 @@ footer {
     flex: none;
     min-width: 0;
     max-width: none;
+  }
+}
+
+/* === Glassmorphism + neumorphism + minimalism + liquid glass === */
+/* Liquid glass: navbar */
+.nav-wrapper {
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.72), rgba(20, 20, 20, 0.55));
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* Liquid glass: hero, auth, chat, modal */
+.hero-card,
+.auth-card,
+.sessions-panel,
+.chat-panel,
+.modal-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.06)),
+    radial-gradient(ellipse 70% 90% at 85% 20%, rgba(229, 9, 20, 0.20), transparent 70%),
+    rgba(24, 24, 24, 0.62);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.hero-eyebrow {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.28), rgba(229, 9, 20, 0.10));
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #ffd7d9;
+}
+
+/* Liquid glass primary button (Netflix red) */
+:is(button, a).neu-btn-accent,
+button[type='submit'] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 45%), #e50914;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.25),
+    0 8px 24px rgba(229, 9, 20, 0.35);
+}
+
+:is(button, a).neu-btn-accent:hover,
+button[type='submit']:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 45%), #f6121d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.22),
+    0 10px 28px rgba(229, 9, 20, 0.45);
+}
+
+/* Neumorphism: secondary buttons + feature cards (soft raised) */
+.hero-actions > :not(.neu-btn-accent) {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    4px 4px 12px rgba(0, 0, 0, 0.5),
+    -3px -3px 10px rgba(255, 255, 255, 0.04);
+}
+
+.feature-card {
+  background: linear-gradient(145deg, #1b1b1b, #141414);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  box-shadow:
+    6px 6px 16px rgba(0, 0, 0, 0.55),
+    -4px -4px 14px rgba(255, 255, 255, 0.035);
+}
+
+.feature-card:hover {
+  border-color: rgba(229, 9, 20, 0.5);
+  box-shadow:
+    8px 8px 20px rgba(0, 0, 0, 0.6),
+    -4px -4px 14px rgba(255, 255, 255, 0.04),
+    0 0 0 1px rgba(229, 9, 20, 0.15);
+}
+
+.feature-icon {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.26), rgba(229, 9, 20, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #ff6b72;
+}
+
+/* Neumorphism: inputs pressed-in */
+input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+textarea,
+select,
+.chat-input {
+  background: #101010;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.65),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.04);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(229, 9, 20, 0.7);
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.65),
+    0 0 0 2px rgba(229, 9, 20, 0.25);
+}
+
+/* Minimalism: poster grid stays flat, glass only on hover */
+.movie-card:hover,
+.movie-card:focus-within {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.hero-stack-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.chat-bubble.assistant {
+  background: linear-gradient(145deg, #202020, #181818);
+  box-shadow:
+    4px 4px 12px rgba(0, 0, 0, 0.5),
+    -3px -3px 10px rgba(255, 255, 255, 0.03);
+}
+
+.chat-bubble.user {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 45%), #e50914;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 18px rgba(229, 9, 20, 0.3);
+}
+
+/* Fallbacks */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-wrapper { background: rgba(20, 20, 20, 0.96); }
+  .hero-card, .auth-card, .sessions-panel, .chat-panel, .modal-card { background: #181818; }
+}
+
+@media (max-width: 640px) {
+  .nav-wrapper,
+  .hero-card,
+  .auth-card,
+  .sessions-panel,
+  .chat-panel {
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-wrapper, .hero-card, .auth-card, .sessions-panel, .chat-panel, .modal-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #181818;
   }
 }
