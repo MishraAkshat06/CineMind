@@ -86,11 +86,13 @@ class SVDRecommender:
         ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
         return [(m, s) for m, s in ranked if m not in skip][:k]
 
-    def save(self, path=config.CF_MODEL_PATH):
+    def save(self, path=None):
+        path = path or config.CF_MODEL_PATH
         with open(path, "wb") as f:
             pickle.dump(self, f)
 
     @staticmethod
-    def load(path=config.CF_MODEL_PATH) -> "SVDRecommender":
+    def load(path=None) -> "SVDRecommender":
+        path = path or config.CF_MODEL_PATH
         with open(path, "rb") as f:
             return pickle.load(f)
