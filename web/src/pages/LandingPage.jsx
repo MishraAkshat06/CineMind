@@ -70,7 +70,7 @@ export default function LandingPage() {
           <SectionHead icon={Star} id="worth-heading" title="Worth watching" />
           <div className="sample-grid">
             {WORTH_CARDS.map((card) => (
-              <MovieCard key={card.title} {...card} isSample />
+              <MovieCard key={card.title} {...card} />
             ))}
           </div>
         </section>
