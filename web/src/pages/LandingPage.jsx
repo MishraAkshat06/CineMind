@@ -6,21 +6,21 @@ import { useAuth } from '../context/useAuth'
 import './LandingPage.css'
 
 const POPULAR_CARDS = [
-  { title: 'Sample Sci-Fi Thriller', year: 2014, runtime: 169, rating: '4.4', genre: 'Sci-Fi', posterGradient: 'linear-gradient(160deg, #7f1d1d 0%, #1c1917 100%)' },
-  { title: 'Sample Mystery Drama', year: 2019, runtime: 132, rating: '4.5', genre: 'Thriller', posterGradient: 'linear-gradient(160deg, #991b1b 0%, #111827 100%)' },
-  { title: 'Sample Animated Feature', year: 2001, runtime: 125, rating: '4.3', genre: 'Animation', posterGradient: 'linear-gradient(160deg, #b91c1c 0%, #292524 100%)' },
-  { title: 'Sample Crime Saga', year: 2008, runtime: 152, rating: '4.6', genre: 'Crime', posterGradient: 'linear-gradient(160deg, #450a0a 0%, #0c0a09 100%)' },
-  { title: 'Sample Space Odyssey', year: 2021, runtime: 148, rating: '4.2', genre: 'Adventure', posterGradient: 'linear-gradient(160deg, #881337 0%, #111827 100%)' },
-  { title: 'Sample Courtroom Drama', year: 2016, runtime: 121, rating: '4.4', genre: 'Drama', posterGradient: 'linear-gradient(160deg, #7f1d1d 0%, #27272a 100%)' },
-  { title: 'Sample Heist Comedy', year: 2023, runtime: 109, rating: '4.1', genre: 'Comedy', posterGradient: 'linear-gradient(160deg, #dc2626 0%, #1f2937 100%)' },
-  { title: 'Sample Neo-Noir', year: 2017, runtime: 138, rating: '4.5', genre: 'Noir', posterGradient: 'linear-gradient(160deg, #3b0d11 0%, #000000 100%)' },
+  { title: 'Forrest Gump', year: 1994, runtime: 142, rating: '4.2', genre: 'Drama', posterPath: '/Cw4hIUIAmSYfK9QfaUW5igp9La.jpg' },
+  { title: 'The Shawshank Redemption', year: 1994, runtime: 142, rating: '4.4', genre: 'Drama', posterPath: '/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg' },
+  { title: 'Pulp Fiction', year: 1994, runtime: 154, rating: '4.2', genre: 'Crime', posterPath: '/vQWk5YBFWF4bZaofAbv0tShwBvQ.jpg' },
+  { title: 'The Silence of the Lambs', year: 1991, runtime: 119, rating: '4.2', genre: 'Thriller', posterPath: '/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg' },
+  { title: 'The Matrix', year: 1999, runtime: 136, rating: '4.2', genre: 'Sci-Fi', posterPath: '/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg' },
+  { title: 'Star Wars: A New Hope', year: 1977, runtime: 121, rating: '4.2', genre: 'Sci-Fi', posterPath: '/fai0rspsNeJCS69wHNjOdWxcI7P.jpg' },
+  { title: 'Jurassic Park', year: 1993, runtime: 127, rating: '3.8', genre: 'Adventure', posterPath: '/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg' },
+  { title: 'Braveheart', year: 1995, runtime: 178, rating: '4.0', genre: 'Drama', posterPath: '/or1gBugydmjToAEq7OZY0owwFk.jpg' },
 ]
 
 const WORTH_CARDS = [
-  { title: 'Sample Coming-of-Age', year: 2015, runtime: 104, rating: '4.3', genre: 'Drama', posterGradient: 'linear-gradient(160deg, #9f1239 0%, #1c1917 100%)' },
-  { title: 'Sample War Epic', year: 2012, runtime: 176, rating: '4.6', genre: 'War', posterGradient: 'linear-gradient(160deg, #57534e 0%, #0c0a09 100%)' },
-  { title: 'Sample Romantic Classic', year: 1998, runtime: 118, rating: '4.4', genre: 'Romance', posterGradient: 'linear-gradient(160deg, #be123c 0%, #292524 100%)' },
-  { title: 'Sample Horror Night', year: 2020, runtime: 97, rating: '4.0', genre: 'Horror', posterGradient: 'linear-gradient(160deg, #450a0a 0%, #000000 100%)' },
+  { title: 'Fight Club', year: 1999, runtime: 139, rating: '4.3', genre: 'Drama', posterPath: '/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg' },
+  { title: "Schindler's List", year: 1993, runtime: 195, rating: '4.2', genre: 'Drama', posterPath: '/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg' },
+  { title: 'Toy Story', year: 1995, runtime: 81, rating: '3.9', genre: 'Animation', posterPath: '/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg' },
+  { title: 'Se7en', year: 1995, runtime: 127, rating: '4.0', genre: 'Thriller', posterPath: '/191nKfP0ehp3uIvWqgPbFmI4lv9.jpg' },
 ]
 
 function SectionHead({ icon: Icon, id, title, sub }) {
@@ -50,7 +50,7 @@ export default function LandingPage() {
             icon={Flame}
             id="popular-heading"
             title="Popular on CineMind"
-            sub="Poster previews — your real recommendations load after sign-in."
+            sub="Most-rated films from the CineMind catalog. Posters via TMDB."
           />
           <div className="sample-grid">
             {POPULAR_CARDS.map((card, idx) => (
@@ -60,7 +60,7 @@ export default function LandingPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: shouldReduceMotion ? 0 : idx * 0.05 }}
               >
-                <MovieCard {...card} isSample />
+                <MovieCard {...card} />
               </motion.div>
             ))}
           </div>
