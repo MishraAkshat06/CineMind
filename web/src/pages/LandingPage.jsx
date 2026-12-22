@@ -139,8 +139,8 @@ export default function LandingPage() {
 
       <section aria-labelledby="samples-heading">
         <div className="section-head">
-          <h2 id="samples-heading">Card layout preview</h2>
-          <p>Static UI samples using placeholder artwork before backend sign-in is wired.</p>
+          <h2 id="samples-heading">Popular on CineMind</h2>
+          <p>A preview of the poster cards your recommendations will use.</p>
         </div>
         <div className="sample-grid">
           {SAMPLE_CARDS.map((card) => (
