@@ -6,7 +6,7 @@
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Background & surfaces */
-  --bg-start: #050505;
+  --bg-start: #141414;
   --bg-end: #000000;
   --surface-solid: #141416;
   --surface-reading: #111113;
@@ -25,13 +25,13 @@
   --text-muted: #8e8e93;
 
   /* Accent & semantic colors */
-  --brand-red: #6d00ff;
-  --brand-red-hover: #7c1aff;
+  --brand-red: #e50914;
+  --brand-red-hover: #f6121d;
   --accent-primary: var(--brand-red);
-  --accent-cyan: #6d00ff;
-  --accent-violet: #2a005e;
-  --accent-pink: #8b3dff;
-  --accent-gradient: linear-gradient(180deg, #7b00ff 0%, #5a00d6 100%);
+  --accent-cyan: #e50914;
+  --accent-violet: #3b0d11;
+  --accent-pink: #ff4d57;
+  --accent-gradient: linear-gradient(180deg, #e50914 0%, #b20710 100%);
   --focus-ring: #ffffff;
   --ok: #34d399;
   --warn: #fbbf24;
