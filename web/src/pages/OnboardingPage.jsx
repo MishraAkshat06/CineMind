@@ -148,9 +148,17 @@ export default function OnboardingPage() {
               {movies.map((m) => {
                 const current = ratings[m.movie_id] || 0
                 return (
-                  <Glass key={m.movie_id} tier="solid" className="rate-item">
+                  <Glass key={m.movie_id} tier="solid" className={`rate-item ${current ? 'rated' : ''}`}>
+                    {m.poster_path?.startsWith('/') && (
+                      <img
+                        className="rate-poster"
+                        src={`https://image.tmdb.org/t/p/w342${m.poster_path}`}
+                        alt={`${m.title} poster`}
+                        loading="lazy"
+                      />
+                    )}
                     <strong>
-                      {m.title} {m.year ? `(${m.year})` : ''}
+                      {m.title.replace(/\s*\(\d{4}\)\s*$/, '')} {m.year ? `(${m.year})` : ''}
                     </strong>
                     <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
                       {m.genres?.replaceAll('|', ' · ')}
