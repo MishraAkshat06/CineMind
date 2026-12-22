@@ -8,7 +8,7 @@ load_dotenv()
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_RAW = ROOT / "data" / "raw"
-DATA_PROCESSED = ROOT / "data" / "processed"
+DATA_PROCESSED = Path(os.getenv("CINEMIND_DATA_DIR", ROOT / "data" / "processed"))
 
 # Files produced by the pipeline
 MOVIES_ENRICHED_PATH = DATA_PROCESSED / "movies_enriched.csv"
