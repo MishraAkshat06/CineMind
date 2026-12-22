@@ -1021,3 +1021,31 @@ select:focus {
 
 .rate-item .star-row{flex-wrap:nowrap;margin-top:auto}
 .rate-item strong{min-height:2.6em}
+
+/* Moctale-style refine: minimal posters, glass panels, neu controls */
+.results-grid,.watchlist-grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:30px 18px}
+.movie-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px!important;border-radius:12px;transition:background .2s ease}
+.movie-card:hover{background:#1c1c1c!important;transform:none!important}
+.movie-poster-wrap{border-radius:10px;border:1px solid #262626;overflow:hidden}
+.movie-genre-chip{display:none}
+.movie-title{font-size:15px;font-weight:600;color:#ededed;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movie-meta{color:#9a9a9a;font-size:13px}
+.movie-preview-note{color:#8a8a8a;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.movie-actions button{border-radius:999px;background:#1a1a1a;border:1px solid #2e2e2e;box-shadow:3px 3px 8px rgba(0,0,0,.55),-2px -2px 6px rgba(255,255,255,.03)}
+.movie-actions button:hover{background:#242424}
+.chat-panel,.sessions-panel,.auth-card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(24,24,24,.72));backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.09);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 44px rgba(0,0,0,.5)}
+.chat-bubble{border-radius:16px}
+.chat-bubble.user{background:linear-gradient(145deg,#f6121d,#c90811);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.chat-bubble.assistant{background:#1a1a1a;border:1px solid #262626;box-shadow:4px 4px 10px rgba(0,0,0,.5),-3px -3px 8px rgba(255,255,255,.03)}
+.chat-input,.auth-card input{background:#141414!important;border:1px solid #2a2a2a!important;border-radius:999px!important;box-shadow:inset 3px 3px 7px rgba(0,0,0,.6),inset -2px -2px 6px rgba(255,255,255,.03)}
+.chat-input:focus{border-color:#e50914!important;outline:none}
+.session-item,.genre-chip{border-radius:999px}
+.modal-card,.movie-modal{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(20,20,20,.88));backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.1);border-radius:20px}
+h1{letter-spacing:-.02em}
+@media(max-width:640px){.results-grid,.watchlist-grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:22px 12px}}
+/* card bottom fix: no overlap, save button visible */
+.movie-card{display:flex;flex-direction:column;height:100%}
+.movie-preview-note{background:transparent!important;padding:0!important;margin:6px 0 10px;min-height:2.6em;line-height:1.35}
+.movie-actions{display:flex;flex-wrap:nowrap;gap:8px;margin-top:auto;padding-top:4px}
+.movie-actions button{flex:1 1 0;min-width:0;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.movie-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.5em}
