@@ -1,28 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { Bot, Clapperboard, Flame, Search, Sparkles, Star } from 'lucide-react'
-import Glass from '../components/Glass'
+import { Flame, Sparkles, Star } from 'lucide-react'
 import MovieCard from '../components/MovieCard'
 import NeuButton from '../components/NeuButton'
 import { useAuth } from '../context/useAuth'
 import './LandingPage.css'
-
-const FEATURES = [
-  {
-    icon: Sparkles,
-    title: 'Hybrid ML Ranking',
-    desc: 'Combines SVD collaborative filtering, semantic similarity, and popularity in a deterministic ranker.',
-  },
-  {
-    icon: Search,
-    title: 'FAISS Semantic RAG',
-    desc: 'Finds movies from natural-language plot vibes and metadata filters, even for unrated titles.',
-  },
-  {
-    icon: Bot,
-    title: 'Tool-Calling AI Agent',
-    desc: 'Grounds every reply in real catalog tools so the assistant never invents titles or alters scores.',
-  },
-]
 
 const POPULAR_CARDS = [
   { title: 'Sample Sci-Fi Thriller', year: 2014, runtime: 169, rating: '4.4', genre: 'Sci-Fi', posterGradient: 'linear-gradient(160deg, #7f1d1d 0%, #1c1917 100%)' },
@@ -94,32 +75,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section aria-labelledby="features-heading">
-          <SectionHead
-            icon={Clapperboard}
-            id="features-heading"
-            title="How CineMind works"
-            sub="Three coordinated layers power every recommendation."
-          />
-          <div className="feature-grid">
-            {FEATURES.map(({ icon: Icon, title, desc }, idx) => (
-              <motion.div
-                key={title}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: shouldReduceMotion ? 0 : idx * 0.06 }}
-              >
-                <Glass tier="solid" className="feature-card">
-                  <span className="feature-icon" aria-hidden="true">
-                    <Icon size={20} />
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                </Glass>
-              </motion.div>
-            ))}
-          </div>
-        </section>
       </div>
 
       <aside className="home-rail" aria-label="About CineMind">
