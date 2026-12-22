@@ -6,32 +6,32 @@
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Background & surfaces */
-  --bg-start: #141414;
-  --bg-end: #0b0b0b;
-  --surface-solid: #181818;
-  --surface-reading: #1f1f1f;
-  --glass-bg: rgba(24, 24, 24, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-fallback: #181818;
+  --bg-start: #050505;
+  --bg-end: #000000;
+  --surface-solid: #141416;
+  --surface-reading: #111113;
+  --glass-bg: rgba(17, 17, 19, 0.88);
+  --glass-border: #26262b;
+  --glass-fallback: #111113;
 
   /* Neumorphic control surface (dark theme) */
-  --neu-bg: #191919;
+  --neu-bg: #141416;
   --neu-shadow-dark: transparent;
   --neu-shadow-light: transparent;
 
   /* Text (WCAG AA >= 4.5:1 over dark & tinted glass) */
-  --text-primary: #ffffff;
-  --text-secondary: #e5e5e5;
-  --text-muted: #a3a3a3;
+  --text-primary: #f5f5f7;
+  --text-secondary: #d6d6da;
+  --text-muted: #8e8e93;
 
   /* Accent & semantic colors */
-  --brand-red: #e50914;
-  --brand-red-hover: #f6121d;
+  --brand-red: #6d00ff;
+  --brand-red-hover: #7c1aff;
   --accent-primary: var(--brand-red);
-  --accent-cyan: #e50914;
-  --accent-violet: #b81d24;
-  --accent-pink: #f40612;
-  --accent-gradient: linear-gradient(90deg, #e50914 0%, #b20710 100%);
+  --accent-cyan: #6d00ff;
+  --accent-violet: #2a005e;
+  --accent-pink: #8b3dff;
+  --accent-gradient: linear-gradient(180deg, #7b00ff 0%, #5a00d6 100%);
   --focus-ring: #ffffff;
   --ok: #34d399;
   --warn: #fbbf24;
@@ -46,8 +46,8 @@
   --space-8: 32px;
 
   /* Two radii max */
-  --radius-control: 4px;
-  --radius-surface: 6px;
+  --radius-control: 10px;
+  --radius-surface: 12px;
 
   /* Shadows */
   --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.75);
