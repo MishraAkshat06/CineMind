@@ -6,30 +6,30 @@
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Background & surfaces */
-  --bg-start: #080c17;
-  --bg-end: #15102b;
-  --surface-solid: rgba(20, 24, 40, 0.9);
-  --surface-reading: rgba(9, 13, 26, 0.62);
-  --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-fallback: rgba(18, 22, 37, 0.94);
+  --bg-start: #141414;
+  --bg-end: #0b0b0b;
+  --surface-solid: #181818;
+  --surface-reading: #1f1f1f;
+  --glass-bg: rgba(20, 20, 20, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-fallback: #181818;
 
   /* Neumorphic control surface (dark theme) */
-  --neu-bg: #1b1f2e;
-  --neu-shadow-dark: rgba(0, 0, 0, 0.55);
-  --neu-shadow-light: rgba(255, 255, 255, 0.04);
+  --neu-bg: #222222;
+  --neu-shadow-dark: transparent;
+  --neu-shadow-light: transparent;
 
   /* Text (WCAG AA >= 4.5:1 over dark & tinted glass) */
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #9aa7bd;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e5e5;
+  --text-muted: #a3a3a3;
 
   /* Accent & semantic colors */
-  --accent-cyan: #22d3ee;
-  --accent-violet: #8b5cf6;
-  --accent-pink: #ec4899;
-  --accent-gradient: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 100%);
-  --focus-ring: #22d3ee;
+  --accent-cyan: #e50914;
+  --accent-violet: #b81d24;
+  --accent-pink: #f40612;
+  --accent-gradient: linear-gradient(90deg, #e50914 0%, #b20710 100%);
+  --focus-ring: #ffffff;
   --ok: #34d399;
   --warn: #fbbf24;
   --error: #f87171;
@@ -43,13 +43,11 @@
   --space-8: 32px;
 
   /* Two radii max */
-  --radius-control: 14px;
-  --radius-surface: 20px;
+  --radius-control: 4px;
+  --radius-surface: 6px;
 
   /* Shadows */
-  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --shadow-neu: 6px 6px 14px var(--neu-shadow-dark),
-    -6px -6px 14px var(--neu-shadow-light);
-  --shadow-neu-inset: inset 4px 4px 10px var(--neu-shadow-dark),
-    inset -4px -4px 10px var(--neu-shadow-light);
+  --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.75);
+  --shadow-neu: none;
+  --shadow-neu-inset: none;
 }
