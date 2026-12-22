@@ -1005,3 +1005,19 @@ select:focus {
   .home-main .movie-poster-wrap { transition: none; }
   .home-main .movie-card:hover .movie-poster-wrap { transform: none; }
 }
+
+/* Onboarding refine: poster rate cards */
+.rate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}
+.rate-item{display:flex;flex-direction:column;gap:6px;padding:0;background:transparent;border:0;box-shadow:none}
+.rate-poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.08);transition:transform .25s ease,border-color .25s ease}
+.rate-item:hover .rate-poster{transform:translateY(-4px);border-color:rgba(229,9,20,.55)}
+.rate-item.rated .rate-poster{border-color:#e50914;box-shadow:0 0 0 1px #e50914,0 14px 34px rgba(229,9,20,.22)}
+.rate-item strong{font-size:15px;line-height:1.3}
+.star-row{display:flex;gap:2px}
+.star-btn{background:transparent;border:0;color:#8e8e93;cursor:pointer;padding:2px}
+.star-btn.filled{color:#e50914}
+.genre-chip.selected{background:#e50914!important;color:#fff!important;border-color:#e50914!important}
+@media(max-width:640px){.rate-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 14px}}
+
+.rate-item .star-row{flex-wrap:nowrap;margin-top:auto}
+.rate-item strong{min-height:2.6em}
