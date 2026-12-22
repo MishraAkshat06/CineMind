@@ -13,7 +13,8 @@ function extractWhyRecommended(title, reply, overview) {
   if (reply) {
     const lines = reply.split('\n').map((l) => l.trim()).filter(Boolean)
     const lowerTitle = title.toLowerCase()
-    const match = lines.find((line) => line.toLowerCase().includes(lowerTitle))
+    const cleanTitle = lowerTitle.replace(/\s*\(\d{4}\)\s*$/, '')
+    const match = lines.find((line) => line.toLowerCase().includes(cleanTitle))?.replace(/^\s*\d+\.\s*/, '').replace(/\*\*/g, '')
     if (match) {
       return match.length > 140 ? `${match.slice(0, 137)}...` : match
     }
@@ -45,10 +46,12 @@ export default function DiscoverPage() {
   const [selectedMovie, setSelectedMovie] = useState(null)
 
   const wakeTimerRef = useRef(null)
+  const chatEndRef = useRef(null)
+  useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }) }, [messages, sending])
 
   const startWakeTimer = () => {
     clearTimeout(wakeTimerRef.current)
-    wakeTimerRef.current = setTimeout(() => setWakingUp(true), 3000)
+    wakeTimerRef.current = setTimeout(() => setWakingUp(true), 12000)
   }
 
   const stopWakeTimer = () => {
@@ -61,7 +64,7 @@ export default function DiscoverPage() {
     let active = true
     const timer = setTimeout(() => {
       if (active) setWakingUp(true)
-    }, 3000)
+    }, 12000)
 
     Promise.all([
       authFetch(API_ENDPOINTS.meRecommendations(8), accessToken),
@@ -152,6 +155,8 @@ export default function DiscoverPage() {
     if (!trimmed || sending) return
 
     setSending(true)
+    setQuery('')
+    setMessages((prev) => [...prev, { role: 'user', content: trimmed }])
     setError('')
     setBanner('')
     startWakeTimer()
@@ -168,6 +173,8 @@ export default function DiscoverPage() {
         setBanner(
           `${body?.detail || 'Rate limit reached (429).'}${retrySec ? ` Retry in ${retrySec}s.` : ''}`,
         )
+        setQuery(trimmed)
+        setMessages((prev) => prev.slice(0, -1))
         return
       }
       if (!res.ok) {
@@ -176,7 +183,6 @@ export default function DiscoverPage() {
         throw new Error(`HTTP ${res.status}: ${reason}`)
       }
       const data = await res.json()
-      setQuery('')
       if (data.fallback) {
         setBanner(
           `Fallback mode: ${data.reply || 'LLM assistant unavailable; showing personalised ML recommendations instead.'}`,
@@ -188,10 +194,9 @@ export default function DiscoverPage() {
       setLastReply(chatText)
       setMessages((prev) => [
         ...prev,
-        { role: 'user', content: trimmed },
         { role: 'assistant', content: chatText, movies: data.movies || [] },
       ])
-      if (Array.isArray(data.movies)) {
+      if (Array.isArray(data.movies) && data.movies.length > 0) {
         setMovies(data.movies.filter((m) => !dislikedIds.has(m.movie_id)))
       }
       setSessions((prev) =>
@@ -351,9 +356,10 @@ export default function DiscoverPage() {
             <div className="chat-messages" aria-live="polite">
               {messages.map((msg, idx) => (
                 <div key={idx} className={`chat-bubble ${msg.role}`}>
-                  {msg.content}
+                  {String(msg.content || '').replace(/\*\*/g, '')}
                 </div>
               ))}
+              <div ref={chatEndRef} />
             </div>
           )}
 
