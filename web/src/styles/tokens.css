@@ -25,6 +25,9 @@
   --text-muted: #a3a3a3;
 
   /* Accent & semantic colors */
+  --brand-red: #e50914;
+  --brand-red-hover: #f6121d;
+  --accent-primary: var(--brand-red);
   --accent-cyan: #e50914;
   --accent-violet: #b81d24;
   --accent-pink: #f40612;
