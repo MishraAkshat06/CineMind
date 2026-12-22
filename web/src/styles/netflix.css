@@ -903,3 +903,105 @@ select:focus {
     background: #181818;
   }
 }
+
+/* === Moctale-like homepage layout === */
+.page-main { max-width: 1280px; }
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 56px;
+  align-items: start;
+}
+.home-main { display: flex; flex-direction: column; gap: 60px; min-width: 0; }
+.home-section-head {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+}
+.home-section-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 12px; color: #ff6b72;
+  background: linear-gradient(135deg, rgba(229,9,20,.26), rgba(229,9,20,.08));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+  flex: none;
+}
+.home-section-head h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 700;
+  letter-spacing: -0.02em; line-height: 1.2; margin: 0;
+}
+.home-section-head p { color: #8e8e93; margin: 4px 0 0; font-size: .9375rem; }
+.home-main .sample-grid {
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+}
+.home-rail { position: sticky; top: 24px; }
+.promo-card {
+  border-radius: 20px; padding: 28px 26px 30px; color: #fff;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 45%),
+    linear-gradient(180deg, #e50914 0%, #8f060e 55%, #2b0205 100%);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 24px 60px rgba(229,9,20,.28);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
+.promo-segments { display: flex; gap: 6px; margin-bottom: 22px; }
+.promo-segment {
+  height: 4px; flex: 1; border-radius: 999px; background: rgba(255,255,255,.35);
+}
+.promo-segment.active { background: #fff; }
+.promo-card .hero-eyebrow { margin-bottom: 16px; }
+.promo-title {
+  font-size: 2rem; font-weight: 700; line-height: 1.15;
+  letter-spacing: -0.02em; margin: 0 0 14px;
+}
+.promo-desc { color: #ffd7d9; font-size: 1.0625rem; line-height: 1.5; margin: 0 0 24px; }
+.promo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.promo-actions > :not(.neu-btn-accent) {
+  background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.35);
+  border-radius: 10px; min-height: 48px; color: #fff;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.promo-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.promo-points li {
+  color: rgba(255,255,255,.88); font-size: .9375rem; padding-left: 20px; position: relative;
+}
+.promo-points li::before {
+  content: ''; position: absolute; left: 0; top: .45em;
+  width: 8px; height: 8px; border-radius: 999px; background: #fff;
+}
+@media (max-width: 1024px) {
+  .home-layout { grid-template-columns: 1fr; gap: 48px; }
+  .home-rail { position: static; order: -1; }
+}
+@media (max-width: 640px) {
+  .home-main { gap: 44px; }
+  .home-main .sample-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+  .promo-title { font-size: 1.625rem; }
+}
+
+/* Homepage polish from Gemini + GPT + Claude consensus */
+.home-main .movie-card { padding: 0; background: transparent; border-color: transparent; }
+.home-main .movie-card:hover, .home-main .movie-card:focus-within {
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+.home-main .movie-poster-wrap {
+  border-radius: 10px; border: 1px solid rgba(255,255,255,.08);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.home-main .movie-card:hover .movie-poster-wrap {
+  transform: translateY(-4px); border-color: rgba(255,255,255,.28);
+}
+.home-main .movie-genre-chip, .home-main .movie-preview-note, .home-main .movie-actions { display: none; }
+.home-main .movie-title { font-size: 1.0625rem; margin-top: 12px; }
+.home-main .movie-meta { font-size: .8125rem; margin-top: 4px; }
+.promo-card { min-height: 540px; display: flex; flex-direction: column; }
+.promo-card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.14), transparent 38%, transparent 72%, rgba(255,255,255,.06));
+}
+.promo-card { position: relative; overflow: hidden; }
+.promo-points { margin-top: auto; padding-top: 8px; }
+@media (max-width: 1024px) { .promo-card { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-main .movie-poster-wrap { transition: none; }
+  .home-main .movie-card:hover .movie-poster-wrap { transform: none; }
+}
